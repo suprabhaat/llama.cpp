@@ -54,6 +54,7 @@ add_library(mtmd
             models/granite-speech.cpp
             models/granite4-vision.cpp
             models/hunyuanvl.cpp
+            models/hy-v4.cpp
             models/inkling2v.cpp
             models/internvl.cpp
             models/kimivl.cpp
@@ -96,6 +97,7 @@ add_library(mtmd
             models/pockettts-seanet.cpp
             models/pockettts-spkenc.cpp
             models/pockettts-gen.cpp
+            models/moshi.cpp
             models/soprano.cpp
             models/kokoro.cpp
             models/tiny-voca.cpp
@@ -109,6 +111,7 @@ add_library(mtmd
             models/youtuvl.cpp
             models/yasa2.cpp
             models/parakeet.cpp
+            models/cohere-asr-v2.cpp
             )
 
 set_target_properties(mtmd PROPERTIES
@@ -124,7 +127,7 @@ set_source_files_properties(${MTMD_CORE_SOURCES}
     PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
 
 target_link_libraries     (mtmd PUBLIC ggml llama)
-target_link_libraries     (mtmd PRIVATE Threads::Threads vendor::hash vendor::miniaudio vendor::stb vendor::sheredom)
+target_link_libraries     (mtmd PRIVATE Threads::Threads vendor::hash vendor::miniaudio vendor::wuffs vendor::sheredom)
 target_include_directories(mtmd PUBLIC  .)
 target_compile_features   (mtmd PRIVATE cxx_std_17)
 
@@ -160,7 +163,7 @@ set_target_properties(mtmd
 install(TARGETS mtmd LIBRARY PUBLIC_HEADER)
 
 if (NOT MSVC)
-    # for stb_image.h and miniaudio.h
+    # for miniaudio.h
     target_compile_options(mtmd PRIVATE -Wno-cast-qual)
 endif()
 

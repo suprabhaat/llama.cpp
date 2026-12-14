@@ -44,7 +44,7 @@
 		</button>
 
 		<span
-			class="mermaid-preview-zoom-label min-w-[3.5rem] px-0.5 text-center text-xs font-medium text-muted-foreground tabular-nums select-none"
+			class="mermaid-preview-zoom-label min-w-14 px-0.5 text-center text-label-sm text-muted-foreground tabular-nums select-none"
 			>{Math.round(scale * 100)}%</span
 		>
 
@@ -57,7 +57,7 @@
 			<ZoomInIcon class="mermaid-preview-btn-icon {ICON_CLASS_DEFAULT}" />
 		</button>
 
-		<div class="mermaid-preview-controls-separator mx-1 h-5 w-px bg-border/50"></div>
+		<div class="mermaid-preview-controls-separator mx-1 h-5 w-px bg-divider"></div>
 
 		<button
 			aria-label="Reset view"
@@ -68,7 +68,7 @@
 			<RotateCcwIcon class="mermaid-preview-btn-icon {ICON_CLASS_DEFAULT}" />
 		</button>
 
-		<div class="mermaid-preview-controls-separator mx-1 h-5 w-px bg-border/50"></div>
+		<div class="mermaid-preview-controls-separator mx-1 h-5 w-px bg-divider"></div>
 
 		<button
 			aria-label="Download SVG"
